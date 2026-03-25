@@ -1,0 +1,194 @@
+You are an expert full-stack developer. Build a complete web application called "KU Happy Place Center" for managing counseling services in an educational institution.
+
+🎨 UI/UX Design:
+- Theme: Green & White (calm, clean, professional)
+- Layout: Sidebar (left) + Main Content (right)
+- Use card-based UI with clear section separation
+- Responsive design (mobile + desktop)
+- Use Thai language for all labels, menus, and buttons
+- Design must be simple, clean, and easy to use for staff
+
+🔐 Authentication System:
+
+1. Login Methods:
+- Login with Google (Firebase Authentication - Google Provider)
+- Also allow simple name input (fallback)
+- Display counselor profile (name + email)
+
+2. User Data:
+- Save counselor info to Firestore collection "users"
+- Store:
+  - Name
+  - Email
+  - Login timestamp
+
+3. Session:
+- Keep user logged in
+- Only logged-in users can access system
+
+4. Logout:
+- Add logout button in topbar
+
+📋 Main Menu (Sidebar):
+
+- Dashboard (แดชบอร์ด)
+- Counseling Cases (เคสทั้งหมด)
+- Add New Case (เพิ่มเคสใหม่)
+- Continue Case (บันทึกเคสต่อเนื่อง)
+- Export Data (ส่งออกข้อมูล Excel)
+- Logout (ออกจากระบบ)
+
+📊 Dashboard (Monthly Statistics):
+
+- Show summary by month:
+  - จำนวนเคสทั้งหมด
+  - แยกตามเพศ
+  - แยกตามคณะ
+  - จำนวนเคสเสี่ยง (suicide risk / emergency)
+- Display charts (bar + pie)
+- Show recent cases list
+
+📝 Counseling Case Form (แบ่งเป็นหมวดชัดเจน):
+
+🔹 Section 1: ข้อมูลทั่วไป
+- ชื่อผู้เข้ารับการปรึกษา
+- รหัสเคส (Auto-generate)
+- คณะ
+- สาขา
+- อายุ
+- เพศ
+- เบอร์โทร
+- ที่อยู่
+
+🔹 Section 2: ข้อมูลสุขภาพจิต
+- สภาพสุขภาพจิต
+- การพบแพทย์ (Yes/No + รายละเอียด)
+- การรับประทานยา (Yes/No + รายละเอียด)
+- ความคิดอยากฆ่าตัวตาย (ระดับ: ไม่มี / เล็กน้อย / ปานกลาง / รุนแรง)
+
+🔹 Section 3: ปัญหาและข้อมูลเพิ่มเติม
+- ปัญหาความกังวลใจ
+- ข้อมูลอื่นๆ
+
+🔹 Section 4: ความเสี่ยงและฉุกเฉิน
+- กรณีฉุกเฉิน (Yes/No)
+- ความเสี่ยงอันตราย
+- เจ้าหน้าที่/บุคคลที่ต้องติดต่อ
+
+🔹 Section 5: การให้คำปรึกษา
+- แนวทางในการให้คำปรึกษา
+- แผนการให้คำปรึกษาครั้งถัดไป
+
+💾 Case Continuation System (สำคัญมาก):
+
+- Add "Continue Case" button
+- Each case can have multiple session logs
+- Each session must include:
+  - วันที่
+  - ผู้ให้คำปรึกษา
+  - รายละเอียดการให้คำปรึกษา
+- Show timeline of sessions
+- Allow counselors to continue previous case seamlessly
+
+📂 Case Management:
+
+- Table view of all cases
+- Features:
+  - Search (ชื่อ / รหัสเคส)
+  - Filter (คณะ / เพศ / ความเสี่ยง)
+  - Sort by date
+- Actions:
+  - View details
+  - Edit case
+  - Continue case
+
+📊 Risk Highlight:
+
+- Highlight high-risk cases (suicide risk / emergency) in RED
+- Add warning badge
+
+📤 Export Feature:
+
+- Add "Export Excel" button
+- Export:
+  1. Counseling Cases
+  2. Counselor Users
+
+- Excel must include:
+  - Counselor name
+  - Client information
+  - Health data
+  - Risk level
+  - Counseling plan
+  - Session logs
+  - Dates
+
+- File format: .xlsx
+- Use library: SheetJS (xlsx)
+
+☁️ Backend (Firebase):
+
+- Firebase Authentication (Google Login)
+- Firestore Database:
+  - users collection
+  - cases collection
+  - sessions subcollection (inside each case)
+
+📦 Data Structure:
+
+- users:
+  - id
+  - name
+  - email
+
+- cases:
+  - caseId
+  - clientName
+  - faculty
+  - major
+  - age
+  - gender
+  - phone
+  - address
+  - mentalHealth
+  - doctorVisit
+  - medication
+  - suicideRisk
+  - concerns
+  - otherInfo
+  - emergency
+  - riskDetail
+  - contactPerson
+  - approach
+  - nextPlan
+  - counselor
+  - createdAt
+
+- sessions (subcollection under each case):
+  - date
+  - counselor
+  - detail
+
+💡 Additional Features:
+
+- Toast notifications (success / error)
+- Confirmation dialog before delete/edit
+- Clean UI for teamwork usage
+- Fast loading and smooth UX
+
+⚙️ Tech Stack:
+
+- Frontend: React (Hooks)
+- Styling: Tailwind CSS
+- Backend: Firebase (Auth + Firestore)
+- Charts: Chart.js
+- Export: xlsx (SheetJS)
+
+📤 Output Requirements:
+
+- Generate complete working code
+- Modular components (Login, Dashboard, CaseForm, CaseList, SessionLog)
+- Include clear instructions to run and deploy
+
+Language: Thai UI
+Design Priority: Clean, minimal, easy-to-use, clearly separated sections
